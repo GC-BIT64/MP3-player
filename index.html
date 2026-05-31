@@ -266,298 +266,27 @@
     </div>
 
     <script>
-        // 三年级下册词库
-        const grade3Words = [
-            // Unit 1
-            ["where", "在哪里；到哪里", false, "Unit 1"],
-            ["from", "来自，从……来"],
-            ["about", "关于；大约"],
-            ["today", "今天"],
-            ["teacher", "教师"],
-            ["student", "学生"],
-            ["after", "在……后面"],
-            ["who", "谁；什么人"],
-            ["girl", "女孩"],
-            ["neighbour", "邻居"],
-            ["boy", "男孩"],
-            ["woman", "成年女子；妇女"],
-            ["man", "成年男子；男人"],
-            ["Mr", "先生"],
-            ["classmate", "同班同学"],
-            ["he", "他"],
-            ["also", "也"],
-            ["English", "英语的；英语"],
-            ["she", "她"],
-            ["very", "很；非常；十分"],
-            ["UK", "英国"],
-            ["China", "中国"],
-            ["Canada", "加拿大"],
-            ["USA", "美国"],
-            // Unit 2
-            ["has", "具有（某种外表、特性或特征）", false, "Unit 2"],
-            ["long", "长的"],
-            ["body", "身体"],
-            ["short", "短的；个子矮的"],
-            ["leg", "腿"],
-            ["right", "准确，确切，恰当"],
-            ["fat", "肥的；肥胖的"],
-            ["thin", "瘦的"],
-            ["slow", "缓慢的；慢的"],
-            ["love", "喜爱；爱"],
-            ["tail", "尾；尾巴"],
-            ["her", "她；她的"],
-            ["gift", "礼物"],
-            ["picture", "图画；绘画"],
-            ["card", "贺卡；慰问卡；卡片"],
-            ["sing", "唱（歌）；演唱"],
-            ["dance", "跳舞"],
-            ["talk", "说话；讲话；谈话"],
-            ["face", "脸；面孔"],
-            ["all", "所有；全部"],
-            ["song", "歌；歌曲"],
-            ["or", "或；或者；还是"],
-            ["so", "这么，那么"],
-            ["much", "许多；大量"],
-            // Unit 3
-            ["eraser", "橡皮", false, "Unit 3"],
-            ["find", "找到；找回"],
-            ["ruler", "直尺"],
-            ["pen", "钢笔"],
-            ["pencil", "铅笔"],
-            ["book", "书；书籍"],
-            ["bag", "包；袋"],
-            ["paper", "纸"],
-            ["these", "这些"],
-            ["see", "看见"],
-            ["smell", "闻（气味）"],
-            ["taste", "尝（味道）"],
-            ["hear", "听见；听到"],
-            ["touch", "触摸；碰"],
-            ["nose", "鼻；鼻子"],
-            ["tongue", "舌；舌头"],
-            ["class", "课；班级"],
-            ["computer", "计算机；电脑"],
-            ["learn", "学；学习"],
-            // Unit 4
-            ["breakfast", "早餐；早饭", false, "Unit 4"],
-            ["time", "时间"],
-            ["bread", "面包"],
-            ["egg", "蛋；鸡蛋"],
-            ["milk", "（牛或羊等的）奶；牛奶"],
-            ["noodle", "面条"],
-            ["juice", "果汁"],
-            ["rice", "大米"],
-            ["meat", "肉"],
-            ["vegetable", "蔬菜"],
-            ["healthy", "健康的"],
-            ["plate", "盘子"],
-            ["soup", "汤"],
-            ["fruit", "水果"],
-            ["colourful", "五彩缤纷的"],
-            ["candy", "糖果"],
-            ["yummy", "很好吃的"],
-            // Unit 5
-            ["boat", "小船；舟", false, "Unit 5"],
-            ["cool", "酷的，绝妙的"],
-            ["keep", "保有；留着"],
-            ["at", "在（某处）"],
-            ["home", "家；住所"],
-            ["ball", "球"],
-            ["doll", "玩偶；玩具娃娃"],
-            ["car", "小汽车；轿车"],
-            ["on", "在……上"],
-            ["shelf", "架子"],
-            ["in", "在……内；在……中"],
-            ["box", "盒子"],
-            ["cap", "帽子"],
-            ["map", "地图"],
-            ["under", "在（或到、通过）……下面"],
-            ["still", "还是；仍然"],
-            ["put", "放；安置"],
-            // Unit 6
-            ["fifteen", "十五", false, "Unit 6"],
-            ["twelve", "十二"],
-            ["fourteen", "十四"],
-            ["thirteen", "十三"],
-            ["eleven", "十一"],
-            ["twenty", "二十"],
-            ["seventeen", "十七"],
-            ["sixteen", "十六"],
-            ["eighteen", "十八"],
-            ["nineteen", "十九"],
-            ["piggy bank", "猪形储钱罐"],
-            ["pay", "付费"],
-            ["back", "回到原处"]
-        ];
+        let allWords = {};
+        let currentWordPairs = [];
 
-        // 五年级下册词库
-        const grade5Words = [
-            // Unit 1
-            ["eat breakfast", "吃早饭", false, "Unit 1"],
-            ["have ... class", "上……课"],
-            ["play sports", "进行体育运动"],
-            ["exercise", "活动；运动"],
-            ["do morning exercises", "做早操"],
-            ["eat dinner", "吃晚饭"],
-            ["clean my room", "打扫我的房间"],
-            ["go for a walk", "散步"],
-            ["go shopping", "去买东西；购物"],
-            ["take", "学习；上（课）"],
-            ["dancing", "跳舞；舞蹈"],
-            ["take a dancing class", "上舞蹈课"],
-            ["when", "什么时候；何时"],
-            ["after", "在（时间）后"],
-            ["start", "开始"],
-            ["usually", "通常地；惯常地"],
-            ["Spain", "西班牙"],
-            ["late", "晚；迟"],
-            ["a.m.", "午前；上午"],
-            ["p.m.", "午后；下午"],
-            ["why", "为什么"],
-            ["shop", "去买东西；购物"],
-            ["work", "工作"],
-            ["last", "上一个的；刚过去的"],
-            ["sound", "听起来好像"],
-            ["also", "还；也"],
-            ["busy", "忙的"],
-            ["need", "需要"],
-            ["play", "戏剧；剧本"],
-            ["letter", "信"],
-            ["live", "居住"],
-            ["island", "岛"],
-            ["always", "总是；一直"],
-            ["cave", "山洞；洞穴"],
-            ["go swimming", "去游泳"],
-            ["win", "获胜"],
-            // Unit 2
-            ["spring", "春天", false, "Unit 2"],
-            ["summer", "夏天"],
-            ["autumn", "秋天"],
-            ["winter", "冬天"],
-            ["season", "季节"],
-            ["picnic", "野餐"],
-            ["go on a picnic", "去野餐"],
-            ["pick", "摘；采集"],
-            ["pick apples", "摘苹果"],
-            ["snowman", "雪人"],
-            ["make a snowman", "堆雪人"],
-            ["go swimming", "去游泳"],
-            ["which", "哪一个"],
-            ["best", "最；最高程度地"],
-            ["snow", "雪"],
-            ["good job", "做得好"],
-            ["because", "因为"],
-            ["vacation", "假期"],
-            ["all", "全；完全"],
-            ["pink", "粉色；粉色的"],
-            ["lovely", "可爱的；美丽的"],
-            ["leaf", "叶子"],
-            ["fall", "落下；【美】秋天"],
-            ["paint", "用颜料绘画"],
-            // Unit 3
-            ["January", "一月", false, "Unit 3"],
-            ["February", "二月"],
-            ["March", "三月"],
-            ["April", "四月"],
-            ["May", "五月"],
-            ["June", "六月"],
-            ["July", "七月"],
-            ["August", "八月"],
-            ["September", "九月"],
-            ["October", "十月"],
-            ["November", "十一月"],
-            ["December", "十二月"],
-            ["few", "不多；很少"],
-            ["a few", "一些"],
-            ["thing", "事情"],
-            ["meet", "集会；开会"],
-            ["sports meet", "运动会"],
-            ["trip", "旅行"],
-            ["year", "年"],
-            ["plant", "种植"],
-            ["contest", "比赛；竞赛"],
-            ["labour", "劳动"],
-            ["Labour Day", "劳动节"],
-            ["the Great Wall", "长城"],
-            ["national", "国家的"],
-            ["National Day", "国庆日"],
-            ["American", "美国的"],
-            ["Thanksgiving", "感恩节"],
-            ["Christmas", "圣诞节"],
-            ["game", "游戏"],
-            ["riddle", "谜；谜语"],
-            ["act", "扮演"],
-            ["act out", "把……表演出来"],
-            ["RSVP", "（尤用于请柬）请赐复"],
-            ["by", "在……之前"],
-            // Unit 4
-            ["first", "第一（的）", false, "Unit 4"],
-            ["second", "第二（的）"],
-            ["third", "第三（的）"],
-            ["fourth", "第四（的）"],
-            ["fifth", "第五（的）"],
-            ["twelfth", "第十二（的）"],
-            ["twentieth", "第二十（的）"],
-            ["twenty-first", "第二十一（的）"],
-            ["twenty-third", "第二十三（的）"],
-            ["thirtieth", "第三十（的）"],
-            ["other", "其他"],
-            ["special", "特殊的；特别的"],
-            ["show", "展览"],
-            ["festival", "节日"],
-            ["kitten", "小猫"],
-            ["diary", "日记"],
-            ["still", "仍然；依旧；还是"],
-            ["noise", "声音；响声；噪音"],
-            ["fur", "（某些动物的）浓密的软毛"],
-            ["open", "开着的"],
-            ["walk", "行走"],
-            // Unit 5
-            ["mine", "我的", false, "Unit 5"],
-            ["yours", "你（们）的"],
-            ["his", "他的"],
-            ["hers", "她的"],
-            ["theirs", "他们的；她们的；它们的"],
-            ["ours", "我们的"],
-            ["climbing", "（正在）攀登；攀爬"],
-            ["eating", "（正在）吃"],
-            ["playing", "（正在）玩耍"],
-            ["jumping", "（正在）跳"],
-            ["drinking", "（正在）喝（水）"],
-            ["sleeping", "（正在）睡觉"],
-            ["each", "每一；各个"],
-            ["each other", "相互"],
-            ["excited", "兴奋的；激动的"],
-            ["like", "像……那样"],
-            // Unit 6
-            ["doing morning exercises", "（正在）做早操", false, "Unit 6"],
-            ["having ... class", "（正在）上……课"],
-            ["eating lunch", "（正在）吃午饭"],
-            ["reading a book", "（正在）看书"],
-            ["listening to music", "（正在）听音乐"],
-            ["keep", "保持某种状态"],
-            ["keep to the right", "靠右"],
-            ["keep your desk clean", "保持你的课桌干净"],
-            ["talk quietly", "小声讲话"],
-            ["turn", "顺序"],
-            ["take turns", "按顺序来"],
-            ["bamboo", "竹子"],
-            ["its", "（指事物、动物或幼儿）它的；他的；她的"],
-            ["show", "给人看"],
-            ["anything", "任何事物"],
-            ["else", "另外；其他"],
-            ["exhibition", "展览"],
-            ["say", "说；讲"],
-            ["have a look", "看一看"],
-            ["sushi", "寿司"],
-            ["teach", "教"],
-            ["sure", "（表示同意）当然"],
-            ["Canadian", "加拿大的"],
-            ["Spanish", "西班牙的"]
-        ];
-
-        // 当前年级词库
-        let currentWordPairs = grade3Words;
+        // 从 JSON 文件加载词库
+        async function loadWords() {
+            try {
+                const response = await fetch('words.json');
+                if (!response.ok) throw new Error('网络响应不正常');
+                allWords = await response.json();
+                
+                // 初始化默认年级
+                const selectedGrade = gradeSelect.value;
+                currentWordPairs = (selectedGrade === 'grade5') ? allWords.grade5 : allWords.grade3;
+                
+                populateUnitSelector();
+                console.log('词库加载成功');
+            } catch (err) {
+                console.error('无法加载单词表:', err);
+                statusDisplay.textContent = "单词表加载失败，请确保 words.json 文件存在";
+            }
+        }
 
         // 状态变量
         let currentWordIndex = 0;
@@ -755,9 +484,8 @@
         
         // 年级选择变化
         gradeSelect.addEventListener('change', () => {
-            currentWordPairs = gradeSelect.value === 'grade5' ? grade5Words : grade3Words;
+            currentWordPairs = gradeSelect.value === 'grade5' ? allWords.grade5 : allWords.grade3;
             populateUnitSelector();
-            resetUI();
         });
         
         // 动态填充单元选择器
@@ -1722,7 +1450,7 @@
         imageUpload.addEventListener('change', handleImageUpload);
         
         // 初始化
-        populateUnitSelector();
+        loadWords();
         
         // 初始化显示状态：默认只显示浏览器API需要的选择器
         apiKeyContainer.style.display = 'none';
