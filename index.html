@@ -569,6 +569,39 @@
         let chineseVoice = null;
         let englishVoice = null;
         
+        // Screen Wake Lock API 状态
+        let wakeLock = null;
+
+        // 请求保持屏幕开启
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                    console.log('屏幕常亮已激活');
+                } catch (err) {
+                    console.error(`无法激活屏幕常亮: ${err.name}, ${err.message}`);
+                }
+            }
+        }
+
+        // 释放屏幕开启请求
+        function releaseWakeLock() {
+            if (wakeLock !== null) {
+                wakeLock.release()
+                    .then(() => {
+                        wakeLock = null;
+                        console.log('屏幕常亮已释放');
+                    });
+            }
+        }
+
+        // 处理页面可见性变化，当页面恢复可见且正在听写时，重新请求常亮
+        document.addEventListener('visibilitychange', async () => {
+            if (wakeLock !== null && document.visibilityState === 'visible' && isRunning) {
+                await requestWakeLock();
+            }
+        });
+        
         // DOM 元素
         const statusDisplay = document.getElementById('status-display');
         const wordInfo = document.getElementById('word-info');
@@ -1144,6 +1177,9 @@
             
             isRunning = true;
             isPaused = false;
+
+            // 请求屏幕常亮
+            requestWakeLock();
             
             // 记录开始索引
             dictationStartIndex = parseInt(unitSelect.value);
@@ -1219,6 +1255,9 @@
             isRunning = false;
             clearInterval(countdownTimer);
             window.speechSynthesis.cancel();
+
+            // 释放屏幕常亮
+            releaseWakeLock();
             
             // 记录结束索引
             dictationEndIndex = currentWordIndex;
